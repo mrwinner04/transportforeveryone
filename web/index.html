@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Replaced by `flutter build web --base-href`. Must start and end with "/". -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="RideCard: tell your driver what help you need at pickup, and see that they have read it.">
+  <meta name="theme-color" content="#0E2A6B">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="RideCard">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>RideCard</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #0E2A6B; }
+    /* Shown while the app loads on a phone; Flutter removes it on start. */
+    #loading {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px;
+      color: #fff; font: 600 17px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    #loading .mark {
+      width: 72px; height: 72px; border-radius: 20px; background: #fff;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #loading .name { font: 700 34px/1.1 Georgia, "Times New Roman", serif; letter-spacing: -0.5px; }
+    #loading .sub { color: rgba(255,255,255,.75); font-weight: 400; }
+    #loading .bar { width: 160px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.2); overflow: hidden; }
+    #loading .bar::after {
+      content: ""; display: block; width: 40%; height: 100%; background: #fff; border-radius: 2px;
+      animation: slide 1.1s ease-in-out infinite;
+    }
+    @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    @media (prefers-reduced-motion: reduce) { #loading .bar::after { animation: none; width: 100%; } }
+  </style>
+</head>
+<body>
+  <div id="loading" role="status" aria-live="polite">
+    <div class="mark" aria-hidden="true">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="#0E2A6B"><path d="M20 7h-5V4c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM9 12c.83 0 1.5.67 1.5 1.5S9.83 15 9 15s-1.5-.67-1.5-1.5S8.17 12 9 12zm3 6H6v-.75c0-1 2-1.5 3-1.5s3 .5 3 1.5V18zm1-9h-2V4h2v5zm5 7.5h-4V15h4v1.5zm0-3h-4V12h4v1.5z"/></svg>
+    </div>
+    <div class="name">RideCard</div>
+    <div class="sub">Loading…</div>
+    <div class="bar"></div>
+  </div>
+  <script>
+    // Remove the loading screen once Flutter has drawn its first frame.
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('loading');
+      if (el) el.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

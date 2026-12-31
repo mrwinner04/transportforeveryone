@@ -1,0 +1,35 @@
+{
+    "name": "RideCard",
+    "short_name": "RideCard",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#0E2A6B",
+    "theme_color": "#0E2A6B",
+    "description": "Tell your driver what help you need at pickup, and see that they have read it.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
