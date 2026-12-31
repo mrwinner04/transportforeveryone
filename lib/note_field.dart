@@ -61,20 +61,29 @@ class _NoteFieldState extends State<NoteField> {
       return;
     }
     setState(() => _problem = null);
-    try {
-      _available ??= await _speech.initialize(
-        onStatus: (status) {
-          if (status == SpeechToText.doneStatus || status == SpeechToText.notListeningStatus) {
-            _setListening(false);
-          }
-        },
-        onError: _onError,
-      );
-    } catch (_) {
-      _available = false;
+    String? initError;
+    if (_available != true) {
+      try {
+        _available = await _speech.initialize(
+          onStatus: (status) {
+            if (status == SpeechToText.doneStatus || status == SpeechToText.notListeningStatus) {
+              _setListening(false);
+            }
+          },
+          onError: (e) {
+            initError ??= e.errorMsg;
+            _onError(e);
+          },
+        );
+      } catch (e) {
+        _available = false;
+        initError ??= e.toString();
+      }
     }
     if (_available != true) {
-      setState(() => _problem = widget.s.micUnavailable);
+      // Leave _available unset so the next tap tries again.
+      _available = null;
+      setState(() => _problem = _explain(initError ?? 'not supported'));
       return;
     }
     _focus.unfocus();
@@ -93,9 +102,9 @@ class _NoteFieldState extends State<NoteField> {
           listenMode: ListenMode.dictation,
         ),
       );
-    } catch (_) {
+    } catch (e) {
       _setListening(false);
-      setState(() => _problem = widget.s.micUnavailable);
+      setState(() => _problem = _explain(e.toString()));
     }
   }
 
@@ -113,12 +122,30 @@ class _NoteFieldState extends State<NoteField> {
 
   void _onError(SpeechRecognitionError error) {
     _setListening(false);
-    final msg = error.errorMsg.toLowerCase();
-    final denied = msg.contains('permission') || msg.contains('not-allowed');
-    // "No match" just means nothing was heard: no message needed.
-    if (denied || error.permanent && !msg.contains('no_match') && !msg.contains('no-speech')) {
-      if (mounted) setState(() => _problem = denied ? widget.s.micDenied : widget.s.micUnavailable);
+    final message = _explain(error.errorMsg);
+    if (message != null && mounted) setState(() => _problem = message);
+  }
+
+  /// Turns a speech error code (Android `error_*`, web `kebab-case`) into a
+  /// plain sentence. Returns null when nothing went wrong worth saying, such
+  /// as no speech heard.
+  String? _explain(String code) {
+    final c = code.toLowerCase();
+    final s = widget.s;
+    bool has(List<String> keys) => keys.any(c.contains);
+    if (has(['no_match', 'no-match', 'no-speech', 'speech_timeout', 'aborted', 'client'])) {
+      return null;
     }
+    if (has(['not supported', 'speech_not_supported', 'recognizer_not_available'])) {
+      return s.micNoBrowser;
+    }
+    if (has(['permission', 'not-allowed', 'service-not-allowed', 'insufficient'])) {
+      return s.micDenied;
+    }
+    if (has(['audio-capture', 'error_audio'])) return s.micNoDevice;
+    if (has(['network', 'server'])) return s.micNoNetwork;
+    if (has(['language'])) return s.micNoLanguage;
+    return '${s.micUnavailable} ($code)';
   }
 
   void _setListening(bool v) {

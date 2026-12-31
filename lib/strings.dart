@@ -138,6 +138,22 @@ class S {
         'Microphone access was not allowed. You can still type.',
         'Geen toegang tot de microfoon. Je kunt wel typen.',
       );
+  String get micNoBrowser => _t(
+        'This browser can\'t turn speech into text. Use Chrome on Android or Safari on iPhone, or type.',
+        'Deze browser zet spraak niet om in tekst. Gebruik Chrome op Android of Safari op iPhone, of typ.',
+      );
+  String get micNoDevice => _t(
+        'No microphone found. You can still type.',
+        'Geen microfoon gevonden. Je kunt wel typen.',
+      );
+  String get micNoNetwork => _t(
+        'Speech input needs an internet connection. You can still type.',
+        'Spraakinvoer heeft internet nodig. Je kunt wel typen.',
+      );
+  String get micNoLanguage => _t(
+        'Speech input in this language isn\'t available here. Try switching EN/NL, or type.',
+        'Spraakinvoer in deze taal werkt hier niet. Wissel EN/NL of typ.',
+      );
   String get passengerNote => _t('Passenger\'s note', 'Bericht van de passagier');
   String get ownWords => _t('Own words, not translated', 'Eigen woorden, niet vertaald');
 
