@@ -52,6 +52,10 @@ class TripUpdate {
   String pickupDetail;
   int pickupHour;
   int pickupMinute;
+
+  /// Optional note in the passenger's own words. Shown to the driver as
+  /// written: never machine-translated.
+  String note;
   final Set<TodayNeed> needs;
 
   TripUpdate({
@@ -59,6 +63,7 @@ class TripUpdate {
     required this.pickupDetail,
     required this.pickupHour,
     required this.pickupMinute,
+    this.note = '',
     required this.needs,
   });
 
@@ -67,6 +72,7 @@ class TripUpdate {
         pickupDetail: pickupDetail,
         pickupHour: pickupHour,
         pickupMinute: pickupMinute,
+        note: note,
         needs: {...needs},
       );
 }

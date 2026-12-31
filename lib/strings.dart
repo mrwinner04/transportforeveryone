@@ -121,6 +121,26 @@ class S {
   String get pickup => _t('Pickup', 'Ophalen');
   String get yourDetails => _t('Your details', 'Jouw gegevens');
 
+  // Note for the driver, with speech-to-text
+  String get noteTitle => _t('Note for your driver', 'Bericht voor je chauffeur');
+  String get noteHint => _t('Optional. Type or tap the microphone and speak.',
+      'Optioneel. Typ of tik op de microfoon en spreek.');
+  String get notePlaceholder => _t('For example: I\'m waiting inside by the lift.',
+      'Bijvoorbeeld: Ik wacht binnen bij de lift.');
+  String get speak => _t('Speak', 'Inspreken');
+  String get listening => _t('Listening… tap to stop', 'Luistert… tik om te stoppen');
+  String get clearNote => _t('Clear note', 'Bericht wissen');
+  String get micUnavailable => _t(
+        'Speech input is not available here. You can still type.',
+        'Spraakinvoer werkt hier niet. Je kunt wel typen.',
+      );
+  String get micDenied => _t(
+        'Microphone access was not allowed. You can still type.',
+        'Geen toegang tot de microfoon. Je kunt wel typen.',
+      );
+  String get passengerNote => _t('Passenger\'s note', 'Bericht van de passagier');
+  String get ownWords => _t('Own words, not translated', 'Eigen woorden, niet vertaald');
+
   // Screen 3: driver view
   String get todaysPassenger => _t('Today\'s passenger', 'Passagier van vandaag');
   String get noCardYet => _t('No card yet', 'Nog geen kaart');
@@ -171,6 +191,7 @@ class S {
       if (p.mobilityAid != MobilityAid.none) '$mobilityAid: ${aid(p.mobilityAid)}.',
       if (p.communication != CommunicationNeed.none) '${comm(p.communication)}.',
       if (t.needs.isNotEmpty) '$todaysNeeds: $needs.' else '$noExtraNeeds.',
+      if (t.note.trim().isNotEmpty) '$passengerNote: ${t.note.trim()}',
     ];
     return parts.join(' ');
   }

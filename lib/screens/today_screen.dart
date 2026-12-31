@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app_state.dart';
 import '../models.dart';
+import '../note_field.dart';
 import '../strings.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -44,6 +45,8 @@ class TodayScreen extends StatelessWidget {
                     onTap: () => state.toggleNeed(n),
                   ),
               ]),
+              SectionTitle(s.noteTitle, hint: s.noteHint),
+              NoteField(state: state, s: s),
             ],
           ),
         ),

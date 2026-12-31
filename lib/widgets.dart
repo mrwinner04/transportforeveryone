@@ -469,6 +469,10 @@ class RideTicket extends StatelessWidget {
                       runSpacing: 8,
                       children: [for (final n in needs) _NeedChip(s: s, need: n, big: full)],
                     ),
+                  if (trip.note.trim().isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    _NoteBlock(s: s, note: trip.note.trim(), big: full),
+                  ],
                   if (footer != null) ...[const SizedBox(height: 14), footer!],
                 ],
               ),
@@ -684,6 +688,45 @@ class _NeedChecklist extends StatelessWidget {
               ),
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// The passenger's own note, shown exactly as written.
+class _NoteBlock extends StatelessWidget {
+  const _NoteBlock({required this.s, required this.note, required this.big});
+  final S s;
+  final String note;
+  final bool big;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: RC.line),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.format_quote_rounded, color: RC.navy, size: 22),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(s.passengerNote,
+                    style: small.copyWith(fontWeight: FontWeight.w700, color: RC.ink)),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(note, style: body.copyWith(fontSize: big ? 19 : 17, height: 1.35)),
+          const SizedBox(height: 8),
+          Text(s.ownWords, style: small.copyWith(fontSize: 13)),
         ],
       ),
     );

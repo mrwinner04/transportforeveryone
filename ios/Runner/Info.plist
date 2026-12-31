@@ -4,8 +4,12 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>RideCard uses the microphone so you can speak your note to the driver.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>RideCard turns your spoken note into text for your driver.</string>
 	<key>CFBundleDisplayName</key>
-	<string>Ridecard</string>
+	<string>RideCard</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

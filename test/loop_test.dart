@@ -11,6 +11,8 @@ void main() {
 
     final state = AppState();
     await tester.pumpWidget(RideCardApp(state: state));
+    final page =
+        find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first;
 
     // Screen 1: profile with mock data.
     expect(find.text('Passenger profile'), findsOneWidget);
@@ -26,10 +28,16 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Today'));
     await tester.pumpAndSettle();
-    // Scroll to the end so the last row of tiles sits above the Send bar.
-    await tester.fling(find.byType(ListView), const Offset(0, -3000), 4000);
+    // Scroll so the last row of tiles sits well above the Send bar.
+    await tester.scrollUntilVisible(find.text('Tired today'), 300, scrollable: page);
+    await tester.drag(find.byType(ListView), const Offset(0, -250));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tired today'));
+    await tester.pumpAndSettle();
+
+    // Note for the driver, typed.
+    await tester.scrollUntilVisible(find.byType(TextField), 300, scrollable: page);
+    await tester.enterText(find.byType(TextField), 'Waiting inside by the lift');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Send to driver'));
     await tester.pumpAndSettle();
@@ -42,8 +50,10 @@ void main() {
     await tester.tap(find.text('Driver'));
     await tester.pumpAndSettle();
     expect(find.text('Physical help'), findsWidgets);
-    await tester.scrollUntilVisible(find.text('Tired today'), 200);
+    await tester.scrollUntilVisible(find.text('Tired today'), 200, scrollable: page);
     expect(find.text('Tired today'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Waiting inside by the lift'), 200, scrollable: page);
+    expect(find.text('Own words, not translated'), findsOneWidget);
     await tester.tap(find.text('Got it'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Confirmed at'), findsOneWidget);
